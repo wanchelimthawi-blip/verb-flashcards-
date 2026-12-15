@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Speaking Practice | ฝึกบทสนทนาภาษาอังกฤษ</title>
+<style>
+:root{--blue:#2869ed;--purple:#7250d9;--ink:#202344;--muted:#68708e;--bg:#f3f5ff;--line:#e3e7fb;--yellow:#ffb91f}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(135deg,#eaf1ff,#f7f3ff 55%,#fff7e7);color:var(--ink)}
+header{padding:25px 5%;background:linear-gradient(110deg,#2369e9,#7a55df);color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+header h1{font-size:clamp(25px,4vw,42px);margin:0}header p{margin:5px 0 0;opacity:.92}.logo{font-size:48px}
+.app{max-width:1400px;margin:22px auto;padding:0 18px;display:grid;grid-template-columns:225px 1fr;gap:18px}
+aside,.panel,.lesson-head,.stats{background:#ffffffd9;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 25px #4e62a011}
+aside{padding:14px;height:max-content}nav button{width:100%;text-align:left;border:0;background:transparent;padding:13px;border-radius:14px;font-size:16px;color:var(--ink);cursor:pointer;margin:3px 0}nav button.active,nav button:hover{background:#e9efff;color:#155be1;font-weight:700}
+main{min-width:0}.stats{display:flex;gap:12px;padding:13px 18px;margin-bottom:16px;flex-wrap:wrap}.stat{flex:1;min-width:110px}.stat b{display:block;font-size:22px;color:var(--blue)}.stat small{color:var(--muted)}
+.panel{padding:20px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.topline h2{margin:0;font-size:25px}.pill{background:#eaf1ff;color:#245bd2;padding:7px 12px;border-radius:30px;font-weight:700;font-size:13px}
+.categories{display:flex;gap:8px;overflow:auto;padding:13px 0}.categories button,.btn{border:0;border-radius:13px;padding:10px 15px;cursor:pointer;font-weight:700;font-size:14px}.categories button{background:#edf0ff;color:#41466d;white-space:nowrap}.categories button.active{background:var(--blue);color:white}
+.lesson-head{padding:14px 18px;background:linear-gradient(100deg,#6548d4,#9580eb);color:white;margin:10px 0 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.lesson-head h3{margin:0;font-size:21px}
+.dialogue{display:grid;grid-template-columns:minmax(200px,.85fr) 1.4fr;gap:16px}.scene{border-radius:18px;min-height:290px;background:linear-gradient(145deg,#fbe5c8,#d9e8ff);display:flex;align-items:center;justify-content:center;flex-direction:column;font-size:75px;position:relative;overflow:hidden}.scene span{font-size:16px;font-weight:700;color:#4b5278}.lines{display:flex;flex-direction:column;gap:10px}
+.line{display:grid;grid-template-columns:42px 1fr 40px;gap:10px;align-items:start;background:#f5f6ff;border:1px solid #eaedfb;padding:12px;border-radius:16px}.line:nth-child(even){background:#edf4ff}.avatar{width:40px;height:40px;border-radius:50%;background:#dce7ff;display:grid;place-items:center;font-size:23px}.english{font-size:17px;font-weight:700}.thai{margin-top:5px;color:#4d5575}.hidden .thai,.hidden .pron{display:none}.pron{font-size:14px;color:#8a5c0a;margin-top:4px}.line-actions{display:flex;flex-direction:column;gap:5px}.iconbtn{border:0;border-radius:10px;background:#e1eaff;color:#155bd8;padding:8px;cursor:pointer;font-size:17px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.btn.primary{background:var(--blue);color:white}.btn.gold{background:#ffb51c;color:#352500}.btn.soft{background:#edf0ff;color:#3c4778}.btn.green{background:#55c96b;color:#092b11}.btn.pink{background:#f47bc7;color:#3d1030}
+.player{display:flex;align-items:center;gap:10px;background:#f0efff;padding:12px;border-radius:15px;margin-top:15px}.player input{flex:1;accent-color:var(--blue)}
+.exercise{margin-top:18px;padding:18px;border-radius:18px;background:#fff9e9;border:1px solid #ffe5a7}.exercise h3{margin:0 0 10px}.option{display:block;width:100%;text-align:left;background:white;border:1px solid #eadfbf;border-radius:12px;padding:11px;margin:7px 0;cursor:pointer}.option.correct{border-color:#30a85b;background:#eaffef}.option.wrong{border-color:#df5656;background:#fff0f0}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:800px){.app{grid-template-columns:1fr}aside{padding:8px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto}.dialogue{grid-template-columns:1fr}.scene{min-height:170px}.scene .emoji{font-size:60px}.line{grid-template-columns:35px 1fr 36px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><h1>🎧 English Speaking Practice</h1><p>ฝึกบทสนทนาภาษาอังกฤษ พร้อมคำอ่านและคำแปลที่ซ่อนได้</p></div><div class="logo">🇬🇧</div></header>
+<div class="app">
+<aside><nav id="nav">
+<button class="active" data-page="lesson">💬 ฝึกบทสนทนา</button>
+<button data-page="vocab">📚 คลังคำศัพท์</button>
+<button data-page="quiz">📝 แบบฝึกหัด</button>
+<button data-page="progress">📊 สรุปการฝึก</button>
+</nav><div style="margin:15px 8px;padding:14px;background:#fff5d9;border-radius:16px"><b>🌟 เป้าหมายวันนี้</b><p style="margin:7px 0;color:#6e603c">ฝึกวันละ 10–15 นาที ช่วยเพิ่มความคุ้นเคยในการอ่านและพูด</p></div></aside>
+<main>
+<div class="stats"><div class="stat"><b id="doneCount">0</b><small>บทสนทนาที่ฝึก</small></div><div class="stat"><b id="wordCount">0</b><small>คำศัพท์ที่ทบทวน</small></div><div class="stat"><b id="streak">เริ่มต้นได้เลย!</b><small>สถานะการเรียน</small></div></div>
+<section class="panel" id="lessonPage">
+<div class="topline"><h2>เลือกสถานการณ์ฝึกพูด</h2><span class="pill">เริ่มจากระดับง่าย</span></div>
+<div class="categories" id="categories"></div>
+<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:5px 0 12px">
+<label for="lessonPicker" style="font-weight:700">📖 เลือกบทสนทนาทั้งหมด:</label>
+<select id="lessonPicker" style="flex:1;min-width:220px;padding:12px;border:1px solid #d9def5;border-radius:12px;background:white;color:#202344;font-size:15px"></select>
+</div>
+<div class="lesson-head"><h3 id="lessonTitle">At the Café – ที่ร้านกาแฟ</h3><span id="lessonNumber">บทที่ 1 / 15</span></div>
+<div class="toolbar">
+<button class="btn gold" id="toggleHints">👁 แสดงคำอ่าน / คำแปล</button>
+<button class="btn soft" id="allEnglish">ซ่อนคำช่วยทั้งหมด</button>
+<button class="btn primary" id="readAll">🔊 ฟังทั้งบท</button>
+</div>
+<div class="dialogue"><div class="scene"><div class="emoji" id="sceneEmoji">☕</div><span id="sceneLabel">At the Café</span></div><div class="lines" id="dialogueLines"></div></div>
+<div class="player"><button class="btn primary" id="playFirst">▶ ฟังประโยคแรก</button><input type="range" min="0" max="100" value="0" id="fakeProgress"><span id="voiceStatus">เสียงภาษาอังกฤษ</span></div>
+<div class="toolbar"><button class="btn green" id="practice">🎤 ฝึกพูดตาม (ใช้ไมโครโฟน)</button><button class="btn pink" id="nextLesson">บทสนทนาถัดไป ➜</button></div>
+<div id="speechResult" style="color:#59617f;font-size:14px"></div>
+</section>
+<section class="panel" id="vocabPage" hidden><h2>📚 คลังคำศัพท์จากบทสนทนา</h2><p>เลือกฟังคำศัพท์และดูคำอ่านคำแปล</p><div id="vocabList"></div></section>
+<section class="panel" id="quizPage" hidden><h2>📝 ทดสอบความเข้าใจ</h2><p>เลือกคำตอบที่ถูกต้องจากบทสนทนาที่เรียน</p><div id="quizArea"></div></section>
+<section class="panel" id="progressPage" hidden><h2>📊 สรุปการฝึกของคุณ</h2><p id="progressText">เริ่มฝึกบทสนทนาแรกเพื่อบันทึกความก้าวหน้า</p><button class="btn soft" id="resetProgress">เริ่มนับสถิติใหม่</button></section>
+</main></div><footer>ฝึกทุกวัน วันละนิด แล้วจะพูดภาษาอังกฤษได้มั่นใจขึ้น 💙</footer>
+<script>
+const lessons=[
+{cat:"ชีวิตประจำวัน",title:"At the Café – ที่ร้านกาแฟ",emoji:"☕",lines:[
+["พนักงาน","👨🏻‍🍳","Hello! What would you like?","เฮลโล! ว็อท วูด ยู ไลก์?","สวัสดีครับ คุณต้องการอะไร"],
+["ลูกค้า","👩🏻","I'd like a latte, please.","ไอด์ ไลก์ อะ ลาเต้ พลีซ","ฉันขอลาเต้หนึ่งแก้วค่ะ"],
+["พนักงาน","👨🏻‍🍳","Sure. Anything else?","ชัวร์. เอนีธิง เอลส์?","ได้ครับ รับอย่างอื่นอีกไหม"],
+["ลูกค้า","👩🏻","No, that's all. Thank you!","โน แธทส์ ออล. แธงก์ ยู!","ไม่ค่ะ เท่านี้ ขอบคุณค่ะ"]]},
+{cat:"ชีวิตประจำวัน",title:"Meeting a Friend – พบเพื่อน",emoji:"🤝",lines:[
+["Tom","👨🏻","Hi! How are you today?","ไฮ! ฮาว อาร์ ยู ทูเดย์?","สวัสดี วันนี้คุณเป็นอย่างไรบ้าง"],
+["Jane","👩🏻","I'm great, thank you. And you?","ไอม์ เกรท แธงก์ ยู. แอนด์ ยู?","ฉันสบายดีมาก ขอบคุณ แล้วคุณล่ะ"],
+["Tom","👨🏻","I'm good. Where are you going?","ไอม์ กูด. แวร์ อาร์ ยู โกอิง?","ฉันสบายดี คุณกำลังจะไปไหน"],
+["Jane","👩🏻","I'm going to the library.","ไอม์ โกอิง ทู เดอะ ไลบรารี","ฉันกำลังจะไปห้องสมุด"]]},
+{cat:"การเรียน",title:"In the Classroom – ในห้องเรียน",emoji:"🏫",lines:[
+["Teacher","👩🏻‍🏫","Good morning, everyone.","กูด มอร์นิง เอวรีวัน","สวัสดีตอนเช้าทุกคน"],
+["Student","👦🏻","Good morning, teacher.","กูด มอร์นิง ทีเชอร์","สวัสดีตอนเช้าครับคุณครู"],
+["Teacher","👩🏻‍🏫","Please open your books.","พลีซ โอเพิน ยัวร์ บุ๊กส์","กรุณาเปิดหนังสือของคุณ"],
+["Student","👦🏻","What page are we on?","ว็อท เพจ อาร์ วี ออน?","เราอยู่หน้าไหนครับ"]]},
+{cat:"การท่องเที่ยว",title:"Asking for Directions – ถามทาง",emoji:"🗺️",lines:[
+["Tourist","🧳","Excuse me. Where is the train station?","เอ็กซ์คิวส์ มี. แวร์ อิส เดอะ เทรน สเตชัน?","ขอโทษนะครับ สถานีรถไฟอยู่ที่ไหน"],
+["Local","🙂","Go straight and turn left.","โก สเตรท แอนด์ เทิร์น เลฟต์","ตรงไปแล้วเลี้ยวซ้าย"],
+["Tourist","🧳","Is it far from here?","อิส อิท ฟาร์ ฟรอม เฮียร์?","มันไกลจากที่นี่ไหม"],
+["Local","🙂","No, it's about five minutes away.","โน อิทส์ อะเบาท์ ไฟว์ มินิตส์ อะเวย์","ไม่ไกล ใช้เวลาประมาณห้านาที"]]},
+{cat:"การทำงาน",title:"At Work – ที่ทำงาน",emoji:"💼",lines:[
+["Colleague","👨🏻","Could you help me, please?","คูด ยู เฮลป์ มี พลีซ?","คุณช่วยฉันหน่อยได้ไหม"],
+["You","🙂","Of course. What do you need?","ออฟ คอร์ส. ว็อท ดู ยู นีด?","ได้แน่นอน คุณต้องการอะไร"],
+["Colleague","👨🏻","I need this report today.","ไอ นีด ดิส รีพอร์ต ทูเดย์","ฉันต้องการรายงานนี้วันนี้"],
+["You","🙂","I'll send it this afternoon.","ไอล์ เซนด์ อิท ดิส อาฟเทอร์นูน","ฉันจะส่งให้ช่วงบ่ายนี้"]]}
+,
+{cat:"การทำงาน",title:"Job Interview – การสัมภาษณ์งาน",emoji:"🧑‍💼",lines:[
+["Interviewer","👩🏻‍💼","Good morning. Please tell me about yourself.","กูด มอร์นิง. พลีซ เทล มี อะเบาท์ ยัวร์เซลฟ์","สวัสดีตอนเช้า กรุณาแนะนำตัวเอง"],
+["Applicant","👨🏻","I graduated with a degree in education.","ไอ แกรจูเอทิด วิธ อะ ดีกรี อิน เอดจูเคชัน","ผมสำเร็จการศึกษาระดับปริญญาด้านการศึกษา"],
+["Interviewer","👩🏻‍💼","Why do you want this position?","วาย ดู ยู วอนท์ ดิส โพซิชัน?","ทำไมคุณจึงต้องการตำแหน่งนี้"],
+["Applicant","👨🏻","I enjoy helping people learn and grow.","ไอ เอนจอย เฮลพิง พีเพิล เลิร์น แอนด์ โกรว์","ผมชอบช่วยให้ผู้คนเรียนรู้และพัฒนาตนเอง"]]},
+{cat:"การเดินทาง",title:"Hotel Reservation – การจองโรงแรม",emoji:"🏨",lines:[
+["Guest","🧳","Hello. I'd like to book a room for two nights.","เฮลโล. ไอด์ ไลก์ ทู บุ๊ก อะ รูม ฟอร์ ทู ไนท์ส","สวัสดีครับ ผมต้องการจองห้องพักสองคืน"],
+["Receptionist","🛎️","Certainly. What date will you arrive?","เซอร์เทินลี. ว็อท เดท วิล ยู อะไรฟ์?","ได้เลยค่ะ คุณจะมาถึงวันที่เท่าไร"],
+["Guest","🧳","I'll arrive on Friday, the fifteenth.","ไอล์ อะไรฟ์ ออน ฟรายเดย์ เดอะ ฟิฟทีนธ์","ผมจะมาถึงวันศุกร์ที่สิบห้า"],
+["Receptionist","🛎️","Your reservation is confirmed.","ยัวร์ เรเซอร์เวชัน อิส คันเฟิร์มด์","การจองของคุณได้รับการยืนยันแล้ว"]]},
+{cat:"การเดินทาง",title:"At the Airport – ที่สนามบิน",emoji:"✈️",lines:[
+["Passenger","🧳","Where can I check in for flight TG 123?","แวร์ แคน ไอ เช็ก อิน ฟอร์ ไฟลต์ ทีจี วัน ทู ทรี?","ผมสามารถเช็กอินเที่ยวบิน TG 123 ได้ที่ไหน"],
+["Staff","👩🏻‍✈️","Please go to counter number five.","พลีซ โก ทู เคาน์เทอร์ นัมเบอร์ ไฟว์","กรุณาไปที่เคาน์เตอร์หมายเลขห้า"],
+["Passenger","🧳","How many bags can I check in?","ฮาว เมนี แบ็กส์ แคน ไอ เช็ก อิน?","ผมสามารถโหลดกระเป๋าได้กี่ใบ"],
+["Staff","👩🏻‍✈️","You may check in one bag for free.","ยู เมย์ เช็ก อิน วัน แบ็ก ฟอร์ ฟรี","คุณสามารถโหลดกระเป๋าได้หนึ่งใบโดยไม่เสียค่าใช้จ่าย"]]},
+{cat:"การทำงาน",title:"Making an Appointment – การนัดหรือเลื่อนคิว",emoji:"📞",lines:[
+["Caller","📱","Hello. I'd like to make an appointment.","เฮลโล. ไอด์ ไลก์ ทู เมค แอน อะพอยต์เมนต์","สวัสดีครับ ผมต้องการนัดหมาย"],
+["Receptionist","☎️","What day would be convenient for you?","ว็อท เดย์ วูด บี คันวีเนียนท์ ฟอร์ ยู?","วันไหนสะดวกสำหรับคุณคะ"],
+["Caller","📱","Could I reschedule it for Monday?","คูด ไอ รีสเคดจูล อิท ฟอร์ มันเดย์?","ผมขอเลื่อนนัดเป็นวันจันทร์ได้ไหม"],
+["Receptionist","☎️","Certainly. I'll change your appointment.","เซอร์เทินลี. ไอล์ เชนจ์ ยัวร์ อะพอยต์เมนต์","ได้ค่ะ ฉันจะเปลี่ยนเวลานัดให้"]]},
+{cat:"บริการและการซื้อขาย",title:"At the Restaurant – ในร้านอาหาร",emoji:"🍽️",lines:[
+["Waiter","🧑🏻‍🍳","Are you ready to order?","อาร์ ยู เรดี ทู ออร์เดอร์?","คุณพร้อมสั่งอาหารหรือยังครับ"],
+["Customer","🙂","Yes. I'd like fried rice, please.","เยส. ไอด์ ไลก์ ฟรายด์ ไรซ์ พลีซ","พร้อมค่ะ ฉันขอข้าวผัดหนึ่งจาน"],
+["Waiter","🧑🏻‍🍳","Would you like something to drink?","วูด ยู ไลก์ ซัมธิง ทู ดริงก์?","คุณต้องการเครื่องดื่มอะไรไหมครับ"],
+["Customer","🙂","Water, please. Thank you.","วอเทอร์ พลีซ. แธงก์ ยู","ขอน้ำเปล่าค่ะ ขอบคุณ"]]},
+{cat:"การเข้าสังคม",title:"Introducing Someone – การแนะนำคนให้รู้จัก",emoji:"👋",lines:[
+["Anna","👩🏻","I'd like you to meet my friend, David.","ไอด์ ไลก์ ยู ทู มีต มาย เฟรนด์ เดวิด","ฉันอยากแนะนำให้คุณรู้จักเดวิดเพื่อนของฉัน"],
+["David","👨🏻","Nice to meet you.","ไนซ์ ทู มีต ยู","ยินดีที่ได้รู้จัก"],
+["Peter","🙂","Nice to meet you, too. Where are you from?","ไนซ์ ทู มีต ยู ทู. แวร์ อาร์ ยู ฟรอม?","ยินดีที่ได้รู้จักเช่นกัน คุณมาจากที่ไหน"],
+["David","👨🏻","I'm from Thailand.","ไอม์ ฟรอม ไทยแลนด์","ผมมาจากประเทศไทย"]]},
+{cat:"บริการและการซื้อขาย",title:"Shopping – การเลือกซื้อสินค้า",emoji:"🛍️",lines:[
+["Customer","🛒","How much is this shirt?","ฮาว มัช อิส ดิส เชิร์ต?","เสื้อตัวนี้ราคาเท่าไร"],
+["Shop Assistant","👩🏻","It's 500 baht.","อิทส์ ไฟว์ ฮันเดร็ด บาท","ราคา 500 บาทค่ะ"],
+["Customer","🛒","Do you have it in a larger size?","ดู ยู แฮฟ อิท อิน อะ ลาร์เจอร์ ไซซ์?","คุณมีไซซ์ใหญ่กว่านี้ไหม"],
+["Shop Assistant","👩🏻","Yes. Let me check for you.","เยส. เลท มี เช็ก ฟอร์ ยู","มีค่ะ ขอฉันตรวจสอบให้คุณนะคะ"]]},
+{cat:"บริการและการซื้อขาย",title:"Making a Complaint – การเคลมสินค้า",emoji:"📦",lines:[
+["Customer","🙂","I'd like to report a problem with this product.","ไอด์ ไลก์ ทู รีพอร์ต อะ พรอบเล็ม วิธ ดิส พรอดักต์","ฉันต้องการแจ้งปัญหาเกี่ยวกับสินค้านี้"],
+["Staff","👩🏻","I'm sorry to hear that. What happened?","ไอม์ ซอรี ทู เฮียร์ แธท. ว็อท แฮพเพินด์?","เสียใจที่ได้ยินเช่นนั้นค่ะ เกิดอะไรขึ้น"],
+["Customer","🙂","It doesn't work properly.","อิท ดัซเซินท์ เวิร์ก พรอเพอร์ลี","มันทำงานได้ไม่ถูกต้อง"],
+["Staff","👩🏻","We can replace it or offer a refund.","วี แคน รีเพลซ อิท ออร์ ออฟเฟอร์ อะ รีฟันด์","เราสามารถเปลี่ยนสินค้าให้หรือคืนเงินได้"]]},
+{cat:"การทำงาน",title:"Preparing a Presentation – เตรียมตัวและนำเสนองาน",emoji:"📊",lines:[
+["Manager","👨🏻‍💼","Are you ready for tomorrow's presentation?","อาร์ ยู เรดี ฟอร์ ทูมอร์โรวส์ เพรเซนเทชัน?","คุณพร้อมสำหรับการนำเสนอพรุ่งนี้หรือยัง"],
+["Employee","👩🏻","Yes. I've prepared the slides and notes.","เยส. ไอฟ์ พรีแพร์ด เดอะ สไลด์ส แอนด์ โน้ตส์","พร้อมค่ะ ฉันเตรียมสไลด์และบันทึกไว้แล้ว"],
+["Manager","👨🏻‍💼","Please speak clearly and keep it brief.","พลีซ สปีก เคลียร์ลี แอนด์ คีพ อิท บรีฟ","กรุณาพูดให้ชัดเจนและกระชับ"],
+["Employee","👩🏻","Of course. I'll practice once more.","ออฟ คอร์ส. ไอล์ แพรคทิส วันซ์ มอร์","ได้ค่ะ ฉันจะฝึกซ้อมอีกครั้ง"]]},
+{cat:"การเดินทาง",title:"Travel and Opinions – ท่องเที่ยวและแลกเปลี่ยนความคิดเห็น",emoji:"🌍",lines:[
+["Mia","👩🏻","Where would you like to travel next?","แวร์ วูด ยู ไลก์ ทู แทรเวล เน็กซ์ต์?","คุณอยากไปเที่ยวที่ไหนต่อ"],
+["Ben","👨🏻","I'd love to visit Japan.","ไอด์ เลิฟ ทู วิซิต เจแปน","ผมอยากไปเที่ยวญี่ปุ่นมาก"],
+["Mia","👩🏻","What do you like about it?","ว็อท ดู ยู ไลก์ อะเบาท์ อิท?","คุณชอบอะไรเกี่ยวกับที่นั่น"],
+["Ben","👨🏻","I enjoy the culture, food, and beautiful scenery.","ไอ เอนจอย เดอะ คัลเชอร์ ฟู้ด แอนด์ บิวทิฟูล ซีนเนอรี","ผมชอบวัฒนธรรม อาหาร และทิวทัศน์ที่สวยงาม"]]}];
+let current=0,hints=true,done=new Set(),wordsReviewed=new Set();
+const $=id=>document.getElementById(id);
+function speak(text){if(!('speechSynthesis'in window)){alert('เบราว์เซอร์นี้ไม่รองรับเสียงอ่าน');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.88;speechSynthesis.speak(u)}
+function renderCategories(){
+ let cats=["ทั้งหมด",...new Set(lessons.map(x=>x.cat))];
+ $('categories').innerHTML=cats.map((c,i)=>`<button class="${i===0?'active':''}" data-cat="${c}">${c}</button>`).join('');
+ $('categories').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#categories button').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  let matches=lessons.map((l,i)=>({l,i})).filter(x=>b.dataset.cat==="ทั้งหมด"||x.l.cat===b.dataset.cat);
+  $('lessonPicker').innerHTML=matches.map(x=>`<option value="${x.i}">${x.i+1}. ${x.l.title}</option>`).join('');
+  load(matches[0].i);
+ });
+ $('lessonPicker').innerHTML=lessons.map((l,i)=>`<option value="${i}">${i+1}. ${l.title}</option>`).join('');
+ $('lessonPicker').onchange=()=>load(Number($('lessonPicker').value));
+}
+function load(i){current=(i+lessons.length)%lessons.length;let l=lessons[current];$('lessonPicker').value=String(current);$('lessonNumber').textContent=`บทที่ ${current+1} / ${lessons.length}`;$('lessonTitle').textContent=l.title;$('sceneEmoji').textContent=l.emoji;$('sceneLabel').textContent=l.title.split(' – ')[0];$('dialogueLines').innerHTML=l.lines.map((x,j)=>`<div class="line ${hints?'':'hidden'}"><div class="avatar">${x[1]}</div><div><div class="english"><small style="color:#6b70a0">${x[0]}</small><br>${x[2]}</div><div class="pron">🔤 ${x[3]}</div><div class="thai">🇹🇭 ${x[4]}</div></div><div class="line-actions"><button class="iconbtn" title="ฟังประโยค" data-speak="${j}">🔊</button></div></div>`).join('');$('dialogueLines').querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>speak(l.lines[+b.dataset.speak][2]));done.add(current);updateStats();$('speechResult').textContent='';}
+function updateStats(){$('doneCount').textContent=done.size;$('wordCount').textContent=wordsReviewed.size;$('streak').textContent=done.size?'กำลังพัฒนา 💪':'เริ่มต้นได้เลย!';$('progressText').textContent=`คุณฝึกแล้ว ${done.size} จาก ${lessons.length} บทสนทนา และทบทวนคำศัพท์ ${wordsReviewed.size} คำ`}
+$('toggleHints').onclick=()=>{hints=!hints;$('dialogueLines').querySelectorAll('.line').forEach(x=>x.classList.toggle('hidden',!hints));$('toggleHints').textContent=hints?'🙈 ซ่อนคำอ่าน / คำแปล':'👁 แสดงคำอ่าน / คำแปล'};
+$('allEnglish').onclick=()=>{hints=false;$('dialogueLines').querySelectorAll('.line').forEach(x=>x.classList.add('hidden'));$('toggleHints').textContent='👁 แสดงคำอ่าน / คำแปล'};
+$('readAll').onclick=()=>lessons[current].lines.forEach((x,i)=>setTimeout(()=>speak(x[2]),i*2400));
+$('playFirst').onclick=()=>speak(lessons[current].lines[0][2]);
+$('nextLesson').onclick=()=>load(current+1);
+$('practice').onclick=()=>{let text=$('speechResult');let SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){text.textContent='อุปกรณ์หรือเบราว์เซอร์นี้ไม่รองรับการรู้จำเสียง ลองใช้ Chrome และอนุญาตไมโครโฟน';return}let r=new SR();r.lang='en-US';r.onresult=e=>{let said=e.results[0][0].transcript;text.textContent='คุณพูดว่า: '+said+' | ลองเทียบกับ: '+lessons[current].lines[0][2]};r.onerror=()=>text.textContent='ไม่สามารถใช้ไมโครโฟนได้ กรุณาตรวจสอบสิทธิ์ไมโครโฟน';r.start();text.textContent='กำลังฟัง... พูดประโยคภาษาอังกฤษได้เลย'};
+function vocab(){let all=lessons.flatMap(l=>l.lines.map(x=>({en:x[2],pr:x[3],th:x[4]})));$('vocabList').innerHTML=all.map((x,i)=>`<div class="line" style="margin:8px 0"><div class="avatar">📖</div><div><b>${x.en}</b><div class="pron">🔤 ${x.pr}</div><div class="thai">${x.th}</div></div><button class="iconbtn" data-v="${i}">🔊</button></div>`).join('');$('vocabList').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{let x=all[+b.dataset.v];speak(x.en);wordsReviewed.add(x.en);updateStats()})}
+function quiz(){let l=lessons[current],q=l.lines[1];$('quizArea').innerHTML=`<div class="exercise"><h3>คำถาม: "${q[2]}" มีความหมายว่าอย่างไร?</h3>${[q[4],"คุณกำลังจะไปไหน","ฉันไม่เข้าใจ","กรุณารอสักครู่"].map((a,i)=>`<button class="option" data-answer="${i}">${a}</button>`).join('')}<p id="quizFeedback"></p></div>`;$('quizArea').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.answer===0;$('quizFeedback').textContent=ok?'✅ ถูกต้อง เก่งมาก!':'❌ ยังไม่ถูก ลองกลับไปดูคำแปลของประโยคนี้';$('quizArea').querySelectorAll('.option').forEach(x=>x.disabled=true);b.classList.add(ok?'correct':'wrong')})}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['lesson','vocab','quiz','progress'].forEach(p=>$(p+'Page').hidden=p!==b.dataset.page);if(b.dataset.page==='vocab')vocab();if(b.dataset.page==='quiz')quiz()});
+$('resetProgress').onclick=()=>{done.clear();wordsReviewed.clear();updateStats()};
+renderCategories();load(0);
+</script></body></html>
